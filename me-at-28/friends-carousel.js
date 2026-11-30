@@ -35,6 +35,8 @@ document.querySelectorAll(".article-friends-carousel").forEach((carousel) => {
 
   function render() {
     const center = progress + manualShift;
+    const stageWidth = stage.clientWidth;
+    const edgeFade = Math.max(1, Math.min(160, stageWidth * 0.18));
     const current = wrap(Math.round(center), photos.length);
     if (current !== currentIndex) {
       if (currentIndex >= 0) photos[currentIndex].removeAttribute("aria-current");
@@ -46,9 +48,9 @@ document.querySelectorAll(".article-friends-carousel").forEach((carousel) => {
     photos.forEach((photo, index) => {
       const slot = wrap(index - center + photos.length / 2, photos.length) - photos.length / 2;
       const distance = Math.abs(slot);
-      const overflow = Math.abs(slot * step) + cardWidth / 2 - stage.clientWidth / 2;
-      const edgeFade = Math.min(160, stage.clientWidth * 0.18);
-      const edgeOpacity = Math.max(0, Math.min(1, (cardWidth - overflow) / edgeFade));
+      const edgeInset = stageWidth / 2 - Math.abs(slot * step) - cardWidth / 2;
+      const fadeDistance = window.innerWidth <= 900 ? edgeInset + cardWidth : edgeInset;
+      const edgeOpacity = Math.max(0, Math.min(1, fadeDistance / edgeFade));
       const opacity = Math.min(Math.max(0, Math.min(1, 3 - distance)), edgeOpacity);
       photo.style.transform = `translate3d(calc(-50% + ${slot * step}px), -50%, ${-distance * 24}px) rotateY(${-slot * 7}deg)`;
       photo.style.display = opacity > 0 ? "block" : "none";
