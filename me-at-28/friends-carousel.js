@@ -13,7 +13,6 @@ document.querySelectorAll(".article-friends-carousel").forEach((carousel) => {
   let suppressClick = false;
   let lastFrame = null;
   let step = 0;
-  let cardWidth = 0;
   let currentIndex = -1;
   const interactiveStates = Array(photos.length).fill(null);
 
@@ -22,8 +21,8 @@ document.querySelectorAll(".article-friends-carousel").forEach((carousel) => {
   }
 
   function measure() {
-    cardWidth = parseFloat(getComputedStyle(carousel).getPropertyValue("--carousel-card-width"));
-    step = cardWidth + (cardWidth < 160 ? 8 : 10);
+    const width = parseFloat(getComputedStyle(carousel).getPropertyValue("--carousel-card-width"));
+    step = width + (width < 160 ? 8 : 10);
   }
 
   function render() {
@@ -39,11 +38,10 @@ document.querySelectorAll(".article-friends-carousel").forEach((carousel) => {
     photos.forEach((photo, index) => {
       const slot = wrap(index - center + photos.length / 2, photos.length) - photos.length / 2;
       const distance = Math.abs(slot);
-      const fitsStage = Math.abs(slot * step) + cardWidth / 2 + 12 <= stage.clientWidth / 2;
       photo.style.transform = `translate3d(calc(-50% + ${slot * step}px), -50%, ${-distance * 24}px) rotateY(${-slot * 7}deg)`;
-      photo.style.opacity = fitsStage ? "1" : "0";
+      photo.style.opacity = String(Math.max(0, Math.min(1, 3 - distance)));
       photo.style.zIndex = String(Math.round(100 - distance * 10));
-      const interactive = fitsStage;
+      const interactive = distance <= 2.5;
       if (interactiveStates[index] !== interactive) {
         photo.style.pointerEvents = interactive ? "auto" : "none";
         photo.tabIndex = interactive ? 0 : -1;
