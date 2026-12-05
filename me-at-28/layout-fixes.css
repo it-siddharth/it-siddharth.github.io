@@ -1,0 +1,25 @@
+/* Keep the article's animated galleries inside the page viewport. */
+.article-shell {
+  overflow-x: clip;
+}
+
+.article-photo-carousel-stage {
+  overflow: hidden;
+}
+
+.article-copy,
+.article-page-title span {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .article-meta-line {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .article-page-title span {
+    max-width: 100%;
+    overflow-wrap: break-word;
+  }
+}
