@@ -9,6 +9,8 @@
   const time = player.querySelector(".audio-time");
   const status = player.querySelector(".audio-status");
   const synth = window.speechSynthesis;
+  const playIcon = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5L4 2.5z"/></svg>';
+  const pauseIcon = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="4" height="12" rx="1"/><rect x="9" y="2" width="4" height="12" rx="1"/></svg>';
 
   if (!synth || !window.SpeechSynthesisUtterance) {
     playButton.disabled = true;
@@ -60,7 +62,10 @@
       : 0;
     progress.style.width = `${fraction * 100}%`;
     time.textContent = `${formatTime(Math.min(elapsed, duration))} / ${formatTime(duration)}`;
-    playButton.textContent = state === "playing" ? "Ⅱ" : "▶";
+    if (playButton.dataset.state !== state) {
+      playButton.innerHTML = state === "playing" ? pauseIcon : playIcon;
+      playButton.dataset.state = state;
+    }
     playButton.setAttribute("aria-label", state === "playing" ? "Pause" : state === "paused" ? "Resume" : "Play");
     stopButton.hidden = state === "stopped" && elapsedBeforePause === 0;
     status.textContent = state === "playing" ? "Playing article" : state === "paused" ? "Article paused" : "Article stopped";

@@ -13,6 +13,17 @@
 }
 
 @media (max-width: 900px) {
+  .article-frame {
+    --article-audio-size: 16px;
+    --article-audio-icon-size: 8px;
+  }
+
+  .audio-play-btn svg,
+  .audio-stop-btn svg {
+    width: var(--article-audio-icon-size);
+    height: var(--article-audio-icon-size);
+  }
+
   .article-meta-line {
     flex-wrap: wrap;
     white-space: normal;
